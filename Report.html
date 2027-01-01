@@ -11,7 +11,7 @@
 
 <meta name="author" content="Ethan Ballada" />
 
-<meta name="date" content="2026-12-31" />
+<meta name="date" content="2027-01-01" />
 
 <title>From Synthetic to Empirical: A Methodological Investigation of Bernoulli Naive Bayes in Spam Classification</title>
 
@@ -1628,7 +1628,7 @@ display: none;
 Methodological Investigation of Bernoulli Naive Bayes in Spam
 Classification</h1>
 <h4 class="author">Ethan Ballada</h4>
-<h4 class="date">December 31, 2026</h4>
+<h4 class="date">January 01, 2027</h4>
 
 </div>
 
@@ -1822,7 +1822,7 @@ study aims to identify behavioral patterns and potential interactions
 between data characteristics and model assumptions.</p>
 <p>Python was selected as the programming language for all experiments
 and generators, with Pandas and NumPy used for manipulating data and
-synthetic generation. NetworkX was used for graph operated, with pgmpy
+synthetic generation. NetworkX was used for graph operations, with pgmpy
 used for Bayesian network construction and inference.</p>
 <p>Spam was designated as the ‘positive’ class, with Not-Spam being
 designated as the ‘negative’ class. A True Positive (TP) represents a
@@ -1881,7 +1881,42 @@ independence assumption.</p>
 Money, Free, Meeting and Drink. The class-conditional probabilities for
 these features were manually written to provide varying degrees of
 discriminative distinction between Spam and Not-Spam observations.</p>
-<p>[feature_probability_table]</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Feature</th>
+<th align="right">Spam</th>
+<th align="right">Not-Spam</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Winner</strong></td>
+<td align="right">0.98</td>
+<td align="right">0.02</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Money</strong></td>
+<td align="right">0.55</td>
+<td align="right">0.02</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Free</strong></td>
+<td align="right">0.66</td>
+<td align="right">0.33</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Meeting</strong></td>
+<td align="right">0.03</td>
+<td align="right">0.75</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Drink</strong></td>
+<td align="right">0.05</td>
+<td align="right">0.2</td>
+</tr>
+</tbody>
+</table>
 <p>Test 2 within the experimentation had compared datasets containing
 1,000 and 10,000 observations while retaining the same feature
 probabilities, class proportions and smoothing parameter (alpha = 1.0).
@@ -2606,7 +2641,7 @@ and 1.0 smoothing, datasets containing both 1,000 and 10,000
 observations respectively produced effectively perfect testing results.
 The larger dataset held a negligible average false-positive count, with
 the smaller dataset having produced none. This indicated that the high
-performance observed in the expanded configuration had no depended on
+performance observed in the expanded configuration had not depended on
 having 10,000 observations, and that other aspects of the data may have
 held more explanatory value over the given outcomes.</p>
 <p>Test 10 introduced the same class imbalance examined in Test 4,
@@ -3115,7 +3150,7 @@ particularly when the positive class is at a major disparity due to
 under-representation. Despite a larger dataset being used, the
 classifier did not achieve the same recall observed in Test 5.</p>
 <p>It’s also notable that testing across all metrics had improved in
-comparison to testing, though it may have been to random sampling
+comparison to training, though it may have been to random sampling
 variance rather than testing having an advantage over its corresponding
 split.</p>
 <table>
@@ -3299,9 +3334,8 @@ difference in the number of distinct features. Smoothing may exhibit
 different behavior based on how the model behaves under a substantially
 larger network of data.</p>
 <p>Training and Testing 1 are Test 10.1, and Training and Testing 2 are
-2 are Test 10.2. Diff directly subtracts the respectively splits between
-one another to compute the difference in training and testing
-metrics.</p>
+Test 10.2. Diff directly subtracts the respectively splits between one
+another to compute the difference in training and testing metrics.</p>
 <table style="width:99%;">
 <caption>Conditionally Dependent Tests 10: Model Metrics With
 Conditional Dependence (0.1 vs 1 Smoothing) (Fit Priors Off)</caption>
@@ -4077,7 +4111,7 @@ and there are debatable cases of such classes being interchangeable for
 particular features.</p>
 <p>The empirical evaluation had also been restricted to textual content.
 Images, attachments, embeds, sender characteristics, account information
-and communicative history had no incorporation into the feature
+and communicative history were not incorporated into the feature
 representation, which may differ greatly from existing frameworks around
 Spam filtering. Consequently, the classifier had evaluated a particular
 textual representation of the dataset instead of the full available

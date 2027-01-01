@@ -95,7 +95,13 @@ Experiments are organized into configurations that deliberately vary selected da
 
 The initial configuration consisted of five binary features: Winner, Money, Free, Meeting and Drink. The class-conditional probabilities for these features were manually written to provide varying degrees of discriminative distinction between Spam and Not-Spam observations.
 
-[feature_probability_table]
+| Feature | Spam | Not-Spam |
+| :--- | ---: | ---: |
+| **Winner** | 0.98 | 0.02 |
+| **Money** | 0.55 | 0.02 |
+| **Free** | 0.66 | 0.33 |
+| **Meeting** | 0.03 | 0.75 |
+| **Drink** | 0.05 | 0.2 |
 
 Test 2 within the experimentation had compared datasets containing 1,000 and 10,000 observations while retaining the same feature probabilities, class proportions and smoothing parameter (alpha = 1.0). Both of the configurations had produced consistently high testing performance, with accuracy, precision, recall, specificity and F1-score exceeding 98%. Increasing the observation count had yielded no meaningful improvement, suggesting that the smaller dataset had already provided sufficient information for classification under these conditions.
 
